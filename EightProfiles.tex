@@ -1,0 +1,924 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{lmodern}
+\renewcommand{\encodingdefault}{TU}
+\DeclareMathSizes{10}{10}{8}{6}
+\DeclareMathSizes{12}{10}{8}{6}
+\usepackage{amsmath,amsthm,amssymb,graphicx,xcolor,hyperref}
+\definecolor{linkblue}{RGB}{20,92,146}
+\hypersetup{colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue,
+pdftitle={Eight stabilizer profiles for all strict coarsenings of a sixteen-party tensor},
+pdfauthor={Ali Reza Motavalli},pdfkeywords={tensor, stabilizers, cut ranks, separating systems}}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\A}{\mathcal A}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\tc}{T_*}
+\newcommand{\comp}{^{\mathrm c}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\defect}{\mathcal B}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\lab}{\mathcal P}
+\newcommand{\wgt}{\operatorname{wt}}
+\newcommand{\bd}{\partial}
+\title{Eight stabilizer profiles for all strict coarsenings\\of a sixteen-party tensor}
+\author{Ali Reza Motavalli\thanks{Independent researcher.}}
+\date{23 December 2026\\[3pt]\small Version 1.0.0\quad $\cdot$\quad Unrefereed preprint}
+\begin{document}
+\maketitle
+\vspace{-4mm}
+\begin{abstract}
+Diao's sixteen-party tensor has no pure Pauli stabilizer model for its
+cut ranks. Yet eight stabilizer models suffice if one may select a
+model after any strict merger of the parties. We prove eight are
+necessary, with arbitrary finite abelian local alphabets. All pairs
+successfully merged by one model must cross a single cut of size at
+most three. The argument survives uniform log-rank error below
+$1/52$ bit even in the closed stabilizer cone.
+For individual states a subgroup index strengthens the range to
+$\eps<\log_2(33/32)$. The distinction matters. At $3/94$ bit
+individual states still require eight entries while one normalized
+profile suffices. We construct this profile from seventeen of Diao's
+codes and the five central bits. It uniquely optimizes the enlarged
+finite cone. We reduce global optimality to a homogeneous inequality
+on a specified set of cuts. The main finite theorems are formalized
+in Lean.
+\end{abstract}
+
+\noindent\textbf{Keywords}\enspace stabilizer states, tensor flattenings, submodularity,
+separating systems, arithmetic tensor geometry.\\
+\textbf{MSC 2020}\enspace 15A69, 05D05, 81P45, 94A17.
+
+\section{One model for each merger}
+
+For a nonzero tensor on a finite set $J$, write $s(S)$ for the base-two
+logarithm of the matrix rank across $S\mid J\setminus S$. We call $s$
+a profile. It is symmetric, meaning $s(S)=s(S\comp)$.
+For a partition $\pi$ of $J$ the accessible cuts are the unions of its
+blocks. The partition is strict if it has fewer than $\abs J$ blocks.
+Fix a target profile $h$. Before learning $\pi$ we choose a list of
+profiles on the original parties. After learning $\pi$ we may select
+\emph{one} entry $s$ from this list. It succeeds if
+\[
+            \max_{S\text{ accessible for }\pi} \abs{s(S)-h(S)}\le\eps .
+\]
+For a class $\mathcal C$ let $N_{\mathcal C}(h,\eps)$ be the least
+list size that works for every strict partition. A list of states may
+have different local dimensions at different entries. Agreement here
+does not assert equality of the states.
+
+For distinct $x,y$ write $xy\in E_\eps(s)$ when $s$ succeeds for the
+partition that merges just $x,y$. A list works if and only if its graphs
+$E_\eps(s)$ cover the complete graph. Indeed every strict partition
+merges some pair, and its accessible cuts are then a subset of those
+for that pair.
+
+
+The target throughout is Diao's subgroup tensor $\tc$ on sixteen
+parties \cite[Table 1]{Diao}. We recall it in Section~\ref{data}.
+Write $\mathcal A$ for profiles of finite abelian subgroup indicators
+and $\lab$ for profiles of complex pure Pauli stabilizer states, with
+arbitrary finite abelian local alphabets. Let
+\[
+ \mathcal H=\{s:2^J\to\mathbb R\mid s\text{ is symmetric and submodular},
+                                  \ \defect(s)\ge0\}
+\]
+where $\defect$ is the balanced functional of \cite[Lemma 4.3]{Diao},
+displayed in~\eqref{B}. We do not require normalization in $\HH$.
+
+Let $\mathcal K$ denote the closure in real cut coordinates of the finite
+nonnegative combinations of profiles in $\lab$. For an individual state we compare its log ranks directly. In
+$\mathcal K$ we allow fractional coefficients on those log ranks.
+
+\begin{theorem}\label{main}
+For $0\le\eps<1/52$ one has
+\[
+ N_{\mathcal A}(h,\eps)=N_{\lab}(h,\eps)
+                      =N_{\mathcal K}(h,\eps)=N_{\HH}(h,\eps)=8 .
+\]
+This holds also for any subclass of $\HH$ containing the eight
+profiles specified in Section~\ref{codes}. Moreover,
+$N_{\lab}(h,\eps)=8$ throughout $0\le\eps<\log_2(33/32)$, whereas
+$N_{\mathcal K}(h,\eps)=1$ for $\eps\ge 3/94$. In particular
+\[
+\boxed{\quad N_{\lab}(h,3/94)=8,\qquad N_{\mathcal K}(h,3/94)=1.\quad}
+\]
+\end{theorem}
+
+Diao proved the upper bound at zero error, proved optimality within
+the prescribed family of triples, and explicitly asked about arbitrary
+stabilizers \cite[final paragraph of Section 6]{Diao}. The supplement
+\cite[Sections 23.1 and 25.3]{DS} makes the same distinction. The difficulty is
+that a competing state need not have a single exceptional triple. It
+might fail only on larger cuts. We show that even in this case its
+successful pairs all cross a small cut. This reduction is the main
+contribution. Once established, the last step is the classical counting
+argument for separating systems with bounded set size
+\cite{Katona,Wiener,Diao}. We also give a direct subgroup proof of the
+balanced inequality, and improve the $1/18$ cone approximation in \cite[(130)]{DS}
+to $3/94$. Nothing here determines a minimum number of parties among
+all possible separating tensors.
+
+\subsection{A conditional consequence for Euclidean prices}
+Our theorems concern cut profiles. To relate them to arithmetic tensor
+geometry assume the compatible ordinary systems and Gaussian evaluation
+formulas of OpenAI \cite[Theorems 1.1 and 5.3]{Eucl},
+\cite[Appendix A]{ATG} and Diao \cite[Theorem A and Lemma 4.1]{Diao},
+\cite[Theorem 4.2]{DSt}. Fix a positive-dimensional Euclidean flat
+with compatibility on the whole flat, allowing repeated locations.
+We use complex scalars here. For the specified subgroup tensors and
+pure Pauli states, the assumed price for a placement $p$ and a
+standard Gaussian $g$ is
+\[
+ P_p(s)=\frac{\sqrt{2\pi}}{2}\,\mathbb E_g
+    \int_{\min_j\langle g,p_j\rangle}^{\max_j\langle g,p_j\rangle}
+                         s(S(g,t))\,dt .
+\]
+Here $S(g,t)=\{j:\langle g,p_j\rangle>t\}$, with indices at one point grouped.
+
+When parties in each block coincide, this is a nonnegative combination
+of accessible cut values. Its total weight is the normalized mean
+width $W(p)=\sqrt{2\pi}\,\mathbb E_g\max_j\langle g,p_j\rangle$ by
+Gaussian symmetry. Thus success implies
+$\abs{P_p(s)-P_p(h)}\le\eps W(p)$ for every such placement.
+Conversely place the two sides of a nontrivial accessible cut a unit
+apart. The price is its cut value by symmetry and
+$\mathbb E|g_1|=\sqrt{2/\pi}$. Trivial cuts vanish on the actual
+profiles. A one-point placement gives zero on both sides.
+This proves the equivalence, including the order of quantifiers.
+One may test all nonnegative weighted sums of accessible cuts instead,
+with error scaled by total weight. This last version, with point masses
+allowed even on trivial cuts, works for arbitrary real profiles and is
+the version used for $\HH$.
+
+The price interpretation uses those preprints as stated. The rank
+theorem below is independent of their geometric results. Su's work
+\cite{Su} also studies what mergers forget, with different preparation
+and messaging questions.
+
+
+\section{The target and its separating functional}\label{data}
+
+We give the data to make the argument reproducible. Use the order
+\[
+  x_1,x_2,x_3,x_4,y_1,y_2,y_3,y_4,a,q_{12},q_{34},q_{13},q_{24},q_{23},c,d .
+\]
+Indices in the text start at one. The files number the parties from
+zero in this order. Binary masks have the first coordinate in the
+least significant bit. On $V=\F_2^6$, $Z=\F_2^5$ take the group
+\[
+ (u,z)(v,w)=(u+v,z+w+\beta(u,v)),\qquad
+ \beta(u,v)=u_4v_4\, [2]+\sum_{i<j}u_j v_i\, c_{ij},
+\]
+where $[2]$ denotes the mask $2$ and in lexicographic order the
+$c_{ij}$ have masks
+\[
+   8,18,18,0,7,\quad 30,22,8,6,\quad 18,12,5,\quad 4,2,\quad 1.
+\]
+Write $G$ for this group. Associativity follows from bilinearity.
+Table~\ref{masks} gives the mask $\lambda_j$ and a basis of $U_j\le V$
+for each party. Use the normal subgroups
+\[
+ N_j=\{(v,z):v\in U_j,\ \lambda_j\cdot z=\rho_j(v)\},\qquad
+ \rho_j(v)=\one_{\{j=x_1,\ v\in\{42,58\}\}} .
+\]
+Here and below a dot is the binary dot product. The restriction of
+$\lambda_j\cdot\beta$ to the row basis vanishes except for the two
+ordered pairs of the first and third vectors at $x_1$. There $\rho_j$
+is the product of those two basis coordinates. This verifies closure.
+For normality the form
+$\lambda_j\cdot(\beta(u,v)+\beta(v,u))$ vanishes for each listed basis
+vector $u$ against each standard vector $v$, by substitution.
+All sixteen $N_j$ intersect trivially.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{c r l@{\qquad\qquad}c r l}
+\hline
+$j$&$\lambda_j$&basis of $U_j$&$j$&$\lambda_j$&basis of $U_j$\\ \hline
+$x_1$&2&36,16,14&$a$&4&19,13\\
+$x_2$&22&48,18,1&$q_{12}$&16&48,16\\
+$x_3$&1&8,7,2&$q_{34}$&8&40,8\\
+$x_4$&13&40,4&$q_{13}$&7&36,2\\
+$y_1$&6&48,28,2&$q_{24}$&31&34,4\\
+$y_2$&18&16,4,3&$q_{23}$&19&7,1\\
+$y_3$&5&40,12,1&$c$&24&32,6\\
+$y_4$&9&34,8&$d$&11&44,6\\ \hline
+\end{tabular}
+\caption{Diao's sixteen quotient kernels \cite[Table 1]{Diao}.}
+\label{masks}
+\end{table}
+
+The target $\tc$ is the indicator of the image $C_*$ of the simultaneous
+quotient map $G\to\prod_j G/N_j$. For any subgroup $C$ of a product
+of groups the flattening of its indicator has rank
+$\abs{\pi_S C}\abs{\pi_{S\comp}C}/\abs C$ over every field. Indeed,
+three corners of a rectangle in the support imply the fourth by the
+group operation $pq^{-1}r$. Thus the support decomposes into disjoint
+complete rectangular blocks with disjoint row and column sets. Fibres
+have constant size on either side. Dividing the number of occupied rows
+by the rows per block proves the formula.
+
+Write $T_v=\{j:v\in U_j\}$, $e=T_{42}=\{x_1,y_4,d\}$,
+$\mu(S)=\dim\bigcap_{j\in S}U_j$ and
+$r(S)=\dim\langle\lambda_j:j\in S\rangle$. The empty intersection is $V$.
+Diao's kernel count \cite[Lemma 5.1]{Diao} gives
+\begin{equation}\label{profile}
+  f(S)=\log_2\abs{\pi_S C_*}=6-\mu(S)+r(S)+\one_{\{S=e\}},
+  \qquad h(S)=f(S)+f(S\comp)-11 .
+\end{equation}
+For clarity, there are $2^{5-r(S)}$ central solutions for each
+consistent $v$. The only potentially inconsistent vectors are $58$,
+which occurs just at $x_1$, and $42$, whose three masks sum to zero
+and are pairwise independent. Exactly at $e$ the vector $42$ is lost
+out of $\{0,42\}$, halving the joint kernel.
+
+
+\subsection{Seven rows}
+Use juxtaposition for union and abbreviate differences by
+\[
+ H_s(A\mid P)=s(AP)-s(P),\quad
+ I_s(P,Q\mid V)=s(VP)+s(VQ)-s(V)-s(VPQ).
+\]
+Put $B_0=\{x_i,y_i:1\le i\le4\}$. Use the seven rows $(V,P,Q)$
+of the following display, in which $V$ now denotes a single party.
+\[
+\begin{array}{c|cc}
+ V&P&Q\\ \hline
+ q_{ij}\ (ij=12,34,13,24,23)&x_i y_j&y_i x_j\\
+ c&q_{12}q_{34}&q_{13}q_{24}\\
+ d&cq_{23}&x_4y_1
+\end{array}
+\]
+With the sum over these rows, define
+\begin{equation}\label{B}
+\begin{aligned}
+ \defect(s)={}&\sum I_s(P,Q\mid V)+\sum_{j=2}^4 H_s(a\mid x_jy_j)\\
+ &+H_s(x_1\mid y_1a)-H_s(x_1\mid dy_4)-3H_s(a\mid B_0).
+\end{aligned}
+\end{equation}
+We use the balanced version (112) of \cite{DS}, whose coefficient
+sum over terms containing any fixed party is zero.
+The seven tuples of values on $(VP,VQ,V,VPQ)$ are all $(7,7,5,9)$
+by~\eqref{profile}. The four positive conditional terms vanish, the
+next difference is $8-7=1$ and the last is $10-10=0$. Hence
+$\defect(h)=-1$. The separation $\defect(s)\ge0$ for stabilizers is
+Diao's. Section~\ref{support} gives a proof that also treats abelian
+codes.
+
+\section{Why every successful pair crosses a small cut}
+
+Write $\bd D$ for all unordered pairs having just one endpoint in $D$.
+Call a set of pairs small if it is contained in $\bd D$ for some
+$\abs D\le3$. The same cut must work for every pair in the set.
+
+\begin{theorem}[Localization]\label{loc}
+For every symmetric submodular $s$ and $\eps\ge0$,
+\[
+    E_\eps(s)\ \text{is small}\qquad\text{or}\qquad
+    \defect(s)+1\le52\eps .
+\]
+\end{theorem}
+
+Here is the submodular step. For a set $D$ write $D-x=D\setminus\{x\}$
+and $D+yw=D\cup\{y,w\}$, allowing $y=w$.
+
+\begin{lemma}\label{recover}
+Suppose $E_\eps(s)$ is not small and $s$ is submodular. Let $D$
+satisfy
+\begin{equation}\label{down}
+ h(D)+h(D-x+yw)=h(D-x)+h(D+yw)
+\end{equation}
+whenever $x\in D$ and $y,w\notin D$. Then
+$s(D)\ge h(D)-3\eps$.
+\end{lemma}
+\begin{proof}
+Call a cut accurate if its absolute error is at most $\eps$. If $D$ is
+inaccurate, every successful pair crosses $D$. Orient all these pairs
+from inside to outside. Two of them, say $xy,zw$, have distinct
+initial vertices $x,z$, since otherwise one vertex would separate
+all pairs. The three cuts $D-x$, $D+yw$, $D-x+yw$ are accurate.
+The first two keep $x,y$ together and the third keeps $z,w$ together.
+By submodularity,
+\[
+ s(D)\ge s(D-x)+s(D+yw)-s(D-x+yw).
+\]
+Now use~\eqref{down}. If $D$ was accurate the conclusion holds directly.
+\end{proof}
+
+Let $D_1,\ldots,D_7$ be the five-sets $VPQ$ in the displayed order
+in Section~\ref{data}, $U=(B_0a)\comp$ and $F=B_0\comp=U+a$.
+
+\begin{lemma}[Finite checks]\label{table}
+Each $D_i$ satisfies~\eqref{down}. Also $h(U)=h(F)$ and
+$h(U-x)=h(F-x)$ for every $x\in U$.
+\end{lemma}
+\begin{proof}
+Here is exhaustive pseudocode with the data in Table~\ref{masks}
+and~\eqref{profile}. Dimensions can be found by taking the binary
+logarithm of the cardinality. Start a span at $\{0\}$ and, for
+each basis mask $b$, adjoin all current entries XOR $b$.
+\begin{quote}\small\ttfamily
+for D in the seven VPQ sets\\
+\hspace*{1em}for x in D, y outside D, w outside D\\
+\hspace*{2em}assert h(D) + h(D-x+yw) == h(D-x) + h(D+yw)\\
+assert h(U) == h(F) == 10\\
+for x in U, assert h(U-x) == h(F-x) == 10
+\end{quote}
+The first loop has $7\cdot5\cdot11^2=4235$ ordered tests.
+The Lean checks use only the direction needed in Lemma~\ref{recover}.
+\end{proof}
+
+One cannot use~\eqref{down} indiscriminately on $U$. For example,
+take $x=q_{12}$, $y=x_1$ and $w=y_1$. Its four values, in order,
+are $10,11,10,10$. We instead control the difference $s(F)-s(U)$.
+
+\begin{lemma}\label{joint}
+If $s$ is submodular and $E_\eps(s)$ is not small, then
+$s(F)-s(U)\le2\eps$. Moreover at most four of the $D_i$ are
+inaccurate.
+\end{lemma}
+\begin{proof}
+Some successful pair avoids $a$, since otherwise $\{a\}$ would
+separate all successful pairs. If it does not cross $U$, both $U$
+and $F$ are accurate. If it crosses $U$, let $x$ be its endpoint in
+$U$. The cuts $F-x$ and $U-x$ are accurate. Submodularity on $U$
+and $F-x$ gives
+\[
+ s(F)-s(U)\le s(F-x)-s(U-x)\le2\eps
+\]
+by Lemma~\ref{table}.
+
+For the second assertion, if all cuts in a triple below were
+inaccurate, a successful edge would have to cross all three.
+Each such edge crosses the indicated small cut.
+\[
+\begin{array}{c|cccccc}
+ \text{indices}&126&127&346&347&567&145\\ \hline
+ \text{cut}&q_{12}q_{34}&x_4y_1&q_{13}q_{24}&x_4y_1&cq_{23}&x_2y_2
+\end{array}
+\]
+For the first five columns the first two sets are disjoint, so the
+edge runs between them. The displayed cut is the intersection of
+their union with the third set. In the last column the three sets
+have common intersection $\{x_2,y_2\}$ and disjoint remainders. Two
+endpoints avoiding the common intersection cannot meet all three
+sets. Thus every column contains an accurate cut. If five sets were
+inaccurate and involved both $1,2$ or both $3,4$, they could include
+neither $6$ nor $7$, forcing $1$ through $5$ and hence $145$.
+Otherwise they must include $567$. Both cases are impossible.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{loc}]
+Suppose $E_\eps(s)$ is not small. Every cut of size at most three is
+accurate, since an inaccurate cut separates all successful pairs.
+These terms have absolute coefficient weight $31$ in~\eqref{B}.
+The seven negative five-set terms contribute at most
+$(3+4\cdot3)\eps$ to the increase by Lemmas~\ref{recover}--\ref{joint}.
+The last two terms combine by symmetry into $3(s(F)-s(U))$,
+at most $6\eps$. Consequently
+\[
+ \defect(s)-\defect(h)\le(31+15+6)\eps=52\eps .
+\]
+\end{proof}
+
+\subsection{An incidence identity}
+Suppose a list has $k$ entries, each with a separating cut $D_i$ of
+size at most $d_i$, and covers all pairs of $n$ parties. Give party $x$
+the signature $\{i:x\in D_i\}$ of weight $w_x$, and let $n_j$ count
+signatures of weight $j$. The signatures are distinct. The exact
+accounting is
+\begin{equation}\label{slack}
+ \sum_x (w_x-2)_+ +\sum_i(d_i-\abs{D_i})
+ +2(1-n_0)+(k-n_1)
+ =\sum_i d_i+k+2-2n .
+\end{equation}
+Indeed count all incidences by rows and by columns, separating
+weights zero and one. Each term on the left is nonnegative.
+Equality in $2n\le\sum_i d_i+k+2$ requires and suffices that all
+weights are at most two, all capacities are used, and the empty
+signature and all singleton signatures occur.
+
+With $s\in\HH$ and $52\eps<1$, Theorem~\ref{loc} supplies $d_i=3$.
+For $n=16$ the right side of~\eqref{slack} is $4k-30$. This proves
+$k\ge8$ and gives exactly two units of slack at the optimum.
+The proof allows any defect pattern on inaccessible cuts. It also
+allows each entry to have $\defect(s)>52\eps-1$ in place of
+$\defect(s)\ge0$.
+
+\section{The matching codes and their error law}\label{codes}
+
+For a nonzero vector $v$, recall the set $T_v$ of rows containing it.
+The vectors occurring in at least two rows form the ordered list
+\[
+ R=(1,2,4,6,7,8,13,16,19,30,32,34,36,38,40,42,44,48).
+\]
+Each occurs in exactly three rows. We use Diao's construction
+\cite[Section 6]{Diao} and give explicit choices for all eighteen
+codes. For $v\in R$ replace $G$ by the additive group $V\oplus Z$,
+and $\rho_j(u)$ by $\ell_{vj}\cdot u$, using Table~\ref{forms}.
+Again take the image in the product of the sixteen quotients. Denote
+the resulting log-rank profile by $s_v$.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{r l@{\qquad}r l@{\qquad}r l}
+\hline
+$v$&nonzero masks&$v$&nonzero masks&$v$&nonzero masks\\ \hline
+1&$x_1=6,\ y_3=5$&13&$x_1=2,\ a=3$&36&$x_1=6$\\
+2&$x_1=2,\ y_1=2$&16&$x_1=18$&38&$x_1=6,\ q_{13}=4$\\
+4&$x_1=18,\ y_2=21$&19&$x_1=18,\ y_2=16$&40&$x_1=6,\ y_3=12$\\
+6&$d=2$&30&$x_1=2$&42&none\\
+7&$x_1=18,\ y_2=17$&32&$x_1=18,\ q_{12}=48$&44&$d=6$\\
+8&$y_4=8$&34&$y_4=2$&48&$x_1=18,\ q_{12}=16$\\ \hline
+\end{tabular}
+\caption{Linear forms for the eighteen comparison codes. An entry
+$x_i=m$ means $\ell_{v,x_i}=m$. All omitted masks are zero.}
+\label{forms}
+\end{table}
+
+For each $u\in R$ the three $\lambda_j$ on $T_u$ sum to zero and
+every pair is independent. For a fixed row $v$ of Table~\ref{forms},
+substitution gives
+$\sum_{j\in T_u}\ell_{vj}\cdot u=\one_{\{u=42\}}+\one_{\{u=v\}}$
+in $\F_2$. This check uses only Table~\ref{masks} and the displayed
+masks. A vector in just one row presents no consistency obstruction.
+A repeated vector can therefore be lost only when the queried set is
+its entire triple. Each triple has just two common vectors, zero and
+the indicated vector. The count in~\eqref{profile} now gives
+\begin{equation}\label{def}
+ s_v(S)-h(S)=\sigma_v\one_{\{S=T_v\ \mathrm{or}\ S=T_v\comp\}},
+ \qquad \sigma_v=\begin{cases}-1&v=42,\\1&v\ne42.\end{cases}
+\end{equation}
+Thus the all-zero choice has a negative discrepancy. All other choices
+have a positive one.
+
+The eight indices $1,2,6,16,30,32,34,38$ suffice. Reading down the
+sixteen parties in order gives the following distinct signatures,
+using the vector masks as names for the eight coordinates.
+\[
+\begin{array}{cccc}
+\{16,30\}&\{1,34\}&\{2\}&\varnothing\\
+\{2,30\}&\{16\}&\{1\}&\{34\}\\
+\{30\}&\{16,32\}&\{32\}&\{2,38\}\\
+\{34,38\}&\{1,6\}&\{6,32,38\}&\{6\}.
+\end{array}
+\]
+This is the separating family of \cite{Diao}. A pair separated by
+$T_v$ cannot see either exceptional cut in~\eqref{def}. A uniform
+superposition on a binary linear code is a pure CSS stabilizer state.
+The diagonal signs from its orthogonal complement force support in the code, and the translations
+force constant coefficients on it. Together with Section~\ref{support}
+this gives the upper bound of eight in Theorem~\ref{main}.
+
+
+\subsection{A sharp threshold within the eighteen-code family}
+Let $\cM$ be the convex hull of the eighteen $s_v$. A point of $\cM$
+is an arithmetic average of log ranks. Weights act on functions.
+No density matrices are mixed.
+
+\begin{theorem}\label{mix}
+For $\eps\ge0$ and $s=\sum_{v\in R}p_vs_v$ with $p_v\ge0$,
+$\sum_vp_v=1$, one has
+\[
+ \boxed{\displaystyle
+ E_\eps(s)=\bigcap_{v:\ p_v>\eps}\bd T_v,\qquad
+ N_{\cM}(h,\eps)=
+ \begin{cases}
+ 8&0\le\eps<1/18,\\
+ 1&\eps\ge1/18 .
+ \end{cases}}
+\]
+An empty intersection denotes all pairs.
+\end{theorem}
+\begin{proof}
+Diao already gave the uniform mixture and its $1/18$ error
+\cite[Section 23.2, (130)]{DS}. For arbitrary weights, the eighteen
+supports in~\eqref{def} are disjoint. The absolute
+discrepancy on the two cuts indexed by $v$ is exactly $p_v$.
+A pair hides these two cuts exactly when it crosses $T_v$. This
+gives the intersection formula, including equality with the error
+tolerance. Below $1/18$ some coordinate of every mixture is larger
+than the tolerance. Choose its triple as a separating cut for that
+entry and apply~\eqref{slack}. The original eight profiles give
+attainment. At and above $1/18$ take all weights equal. A list cannot
+be empty since there are pairs to cover.
+\end{proof}
+
+One profile works for every pair exactly when all its weights are
+at most $\eps$, since each triple leaves a pair on one side. Thus at
+the endpoint the unique successful mixture has all weights $1/18$.
+
+
+\section{Why the balanced inequality holds}\label{support}
+
+For completeness we prove the inequality used above directly on
+abelian subgroup joins. The key containment is the six-cross
+identity of Pálfy and Szabó \cite{PS}. Its order dual appears as
+Theorem 3 of Khazaei \cite{Khazaei}. We include an elementwise proof
+and account for the three balancing terms by an exchange identity.
+
+For a finite abelian group let $r(U)=\log_2\abs U$ on its subgroups,
+and write
+\[
+ \delta(U,V)=r(U+V)-r(V)=r(U)-r(U\cap V).
+\]
+The proof applies to any monotone modular valuation $r$. The second
+formula gives antitonicity in $V$ and the first gives monotonicity in
+$U$. The distance satisfies the directed triangle inequality, by
+inserting $V$ in $U+W$ and using
+$\delta(U,V+W)\le\delta(U,V)$. Joining both arguments with a fixed
+subgroup can only decrease $\delta$, by the same inequality.
+Intersecting both also decreases it, by the second formula and
+modularity. Consequently either operation on two inputs combines
+their respective errors at most additively, by the triangle inequality.
+For fixed $A$, $\delta(A,\cdot)$ is submodular since
+$(A\cap U)+(A\cap V)\subseteq A\cap(U+V)$.
+
+Assign subgroups $X_i,Y_i,A,Q_{ij},C,D$ to the sixteen parties
+and evaluate cuts by the rank of the corresponding sum. Denote the
+sum at $B_0$ by $B$. For a row of~\eqref{B}, using letters also for
+their sums, modularity gives
+\[
+ I(P,Q\mid V)=r((V+P)\cap(V+Q))-r(V)
+                 \ge\delta(P\cap Q,V).
+\]
+Put
+\[
+ L_{ij}=(X_i+Y_j)\cap(Y_i+X_j),\quad
+ C'=(L_{12}+L_{34})\cap(L_{13}+L_{24}),\quad
+ D'=(C'+L_{23})\cap(X_4+Y_1).
+\]
+Replacing the seven row variables by these expressions from the
+bottom up gives $\delta(D',D)\le\sum I(P,Q\mid V)$ because each
+row occurs once.
+
+Write $U_i=X_i+Y_i$ and $J'=U_2\cap U_3\cap U_4$. We claim
+\[
+             X_1\cap(Y_1+J')\subseteq D'+Y_4 .
+\]
+Take $z=y_1+t\in X_1$, where $t=x_i+y_i$ for $i=2,3,4$ and
+lower-case letters denote elements of the corresponding subgroups.
+Then $y_1+x_i=z-y_i\in L_{1i}$ for $i=2,3$, and
+$x_i-y_4=x_4-y_i\in L_{i4}$. Hence
+$y_1+x_2+x_3-y_4\in C'$. Adding $y_3-x_2=y_2-x_3\in L_{23}$
+gives $y_1+x_4\in D'$, proving the claim. We obtain
+\[
+ \delta(X_1,D+Y_4)\le\delta(X_1,Y_1+J')+\delta(D',D).
+\]
+Twice applying submodularity to $\delta(A,\cdot)$ gives
+$\sum_{i=2}^4\delta(A,U_i)\ge\delta(A,J')+2\delta(A,B)$.
+For $W=Y_1+J'$ the exact exchange
+\[
+ \delta(X_1,W)+\delta(A,X_1+W)
+      =\delta(A,W)+\delta(X_1,A+W)
+\]
+supplies the third copy of $\delta(A,B)$, since $X_1+W\subseteq B$.
+Bounding the right side by
+$\delta(A,J')+\delta(X_1,A+Y_1)$ and combining proves
+$\defect\ge0$ for join ranks.
+
+Let $P$ be any subgroup of a product of finite abelian groups, and
+$W_S$ the coordinate subgroup supported on $S$. For arbitrary real
+$b_j$, the function
+\begin{equation}\label{stab}
+       s(S)=\sum_{j\in S} b_j-r(P\cap W_S)
+\end{equation}
+is submodular, since the intersections $P\cap W_S$ are supermodular
+in rank. On nonempty $S$, modularity rewrites this as the join rank
+of the subgroups $P+W_{\{j\}}$, plus a modular function and a constant.
+Both additions vanish under~\eqref{B}. This proves $\defect(s)\ge0$.
+
+\subsection{From the Pauli action to integer ranks}
+We spell out the bridge because an unrestricted lower bound must
+apply beyond the binary examples. The underlying support formula is
+standard \cite{LMRW,GW,Diao,DSt}. See also \cite{SC} for the role of
+local dimension in stabilizer entanglement.
+
+Let $A_j$ be finite abelian groups of any orders, $X=\prod_j A_j$
+and $p=(a,\chi)$ a translation and character label, with
+$\chi(x)=\prod_j\chi_j(x_j)$. On the complex basis indexed by $X$
+the phased operator is
+\[
+             W(p,c)e_x=c\chi(x)e_{x+a}.
+\]
+A pure stabilizer here is a nonzero vector $\psi$ whose line is the joint
+fixed space of a group of such operators. The fixed-space condition
+excludes every nonidentity scalar. We allow any nonzero complex
+coefficients initially. The fixed-vector relation forces $|c|=1$.
+Indeed $\sum_x|\psi(x+a)|=|c|\sum_x|\psi(x)|$ and the positive sum
+is invariant under translation. No pairing is divided by two. Grouping several
+local factors into a party amounts to using their direct product.
+A cyclic alphabet is available in each positive dimension.
+
+Two operators with the same label and a common nonzero fixed vector
+have equal phases, by any nonzero amplitude of the vector. Thus the
+group projects bijectively to an additive label subgroup $P$ and has
+phases $c_p$ with $c_0=1$ and
+$c_{p+q}=c_p c_q\chi_p(a_q)$ by composition, $q$ acting first.
+This also forces commutativity. Conversely, imposing the joint fixed
+line on one operator per label in a subgroup gives the same laws by
+applying both sides to $\psi$. This describes exactly the family
+needed below.
+
+Put $P_S=P\cap W_S$ in label space, and write $D_S=\prod_{j\in S}|A_j|$.
+Let $M_S$ be the matrix of amplitudes indexed by the full tuples on
+$S$ and its complement. We claim
+\begin{equation}\label{int}
+             R_S\,|P_S|=D_S,\qquad R_S=\rk_{\mathbb C} M_S.
+\end{equation}
+Write $L$ for the sum of all the phased operators and $L_S$ for the
+sum of those in $P_S$ restricted to the first register, retaining
+their phases. Averaging gives projectors because left multiplication
+permutes each sum. In particular $L_S^2=|P_S|L_S$. A nonzero shift
+has zero diagonal and a nontrivial character sums to zero. Hence
+$\operatorname{tr} L_S=D_S$ and the partial trace of $L$ over the
+second register equals $D_{S\comp}L_S$. Every column of $L$ lies on
+the fixed line. Each column of its partial trace is therefore a
+linear combination of columns of $M_S$. Conversely
+$L_S M_S=|P_S|M_S$. Thus $L_S$ and $M_S$ have the same column space.
+Taking the trace of the idempotent $L_S/|P_S|$ proves~\eqref{int}.
+The argument includes empty registers of dimension one.
+
+Taking logarithms gives~\eqref{stab} with $b_j=\log_2|A_j|$.
+Symmetry follows by transposing $M_S$ up to the ordering of tuples.
+Every finite abelian code has a pure state of this form. Its
+translations force constant amplitudes on each coset and characters
+of the quotient force zero off the code, by character separation.
+Thus $\A\subseteq\lab\subseteq\mathcal K\subseteq\HH$, the last
+inclusion following from closed linear inequalities and equalities.
+The field-independent rank calculation for the code matrices needs
+no complex phases. The stabilizer calculation itself is over
+$\mathbb C$.
+
+\subsection{The stronger range for individual states}
+The cardinality identity for sums of two subgroups gives
+\begin{equation}\label{idx}
+ \boxed{\quad R_S R_T =
+ R_{S\cup T}R_{S\cap T}\,[P_{S\cup T}:P_S+P_T].\quad}
+\end{equation}
+Indeed $P_S\cap P_T=P_{S\cap T}$ and
+$D_SD_T=D_{S\cup T}D_{S\cap T}$, so substitute~\eqref{int}.
+Equality of the two rank products holds precisely when each
+supported label on the union splits as a sum of labels on the two
+sets. Induction gives $R_S\mid\prod_{j\in S}R_{\{j\}}$.
+
+Suppose $\eps<\log_2(33/32)$ and the successful pairs of an
+individual state have no common separating cut of size at most three.
+Then every singleton is accurate. Its target rank is at most $32$,
+so the observed integer rank equals it. Indeed the ratio of unequal
+positive integers with smaller member at most $32$ is at least
+$33/32$ when the larger is the numerator. Hence all singleton ranks
+are powers of two and divisibility gives the same for every rank.
+Since $\eps<1$ and $h$ is integral, every successful pair now succeeds
+at zero error. This contradicts Theorem~\ref{loc} at zero. Apply
+\eqref{slack} again to obtain eight. The integer test alone reaches
+equality at $32,33$. We make no claim of sharpness for this list
+bound. Finally $2^3\,32^{94}<33^{94}$ puts $3/94$ strictly in this
+range.
+
+\section{One profile from the central code}\label{centre}
+For a list of length one every cut is tested. Indeed among three
+parties some two are on the same side. The coefficient norm of
+$\defect$ is $44$ and $\defect(h)=-1$. Diao's lower bound
+\cite[(130)]{DS} is therefore $1/44$ for uniform approximation by
+one point in $\mathcal K$. At equality the point lies on
+$\defect=0$ and every term must attain the corresponding signed end
+of its interval, including the term on $\{a,x_4,y_4\}$ at $8+1/44$.
+We now improve the other side of Diao's interval.
+
+\subsection{Two enlargements of the prescribed library}
+Let $z$ be the profile of the central binary code
+$w\mapsto(\lambda_j\cdot w)_{j\in J}$, $w\in Z$.
+Thus $z(S)=r(S)+r(S\comp)-5$. Directly from the masks,
+$z(T_v)=2$ for all eighteen triples. Each nonzero outer word
+appears at most three times. Writing $o(S)$ for the number of
+outer words with some compatible central word on $S$, we have
+\begin{equation}\label{cen}
+ h(S)-z(S)=6-\log_2 o(S)-\log_2 o(S\comp)\in[0,6].
+\end{equation}
+Indeed each feasible outer word admits exactly $2^{5-r(S)}$ central
+words, and at least one side has more than three sites and hence
+admits only outer word zero. Both sides do so if each has size at
+least four. The formula uses the actual feasible words even at $e$.
+
+Write $\mathcal D=\operatorname{conv}(\{0\}\cup\{s_v:v\in R\})$ and
+$\mathcal E=\operatorname{cone}(\{z\}\cup\{s_v:v\in R\})$, with
+arbitrary nonnegative coefficients in the latter.
+Put $R^+=R\setminus\{42\}$.
+\begin{theorem}\label{ct}
+For $\mathcal D$ and $\mathcal E$ the list minimum is eight below
+the respective thresholds and one from the threshold on, for
+nonnegative errors. The thresholds and unique optimal single profiles
+are
+\[
+\begin{array}{c|c|c}
+ &\text{threshold}&\text{profile}\\ \hline
+\mathcal D & 11/310 & (18\sum_{v\in R^+}s_v+3s_{42})/310\\[2pt]
+\mathcal E & 3/94 & s_*=(11\sum_{v\in R^+}s_v+z)/188 .
+\end{array}
+\]
+Even the coefficients are unique at these endpoints. In particular
+the second row gives the one-entry claim for $\mathcal K$ in
+Theorem~\ref{main}.
+\end{theorem}
+\begin{proof}
+Write $s=\sum_v w_v s_v+bz$ and $d=1-\sum_v w_v$. For $\mathcal D$
+take $b=0$ and $d\ge0$. By~\eqref{def} the error outside the
+eighteen triples and their complements is $-dh+bz$.
+Every pair can test a cut with $h=11$ and $z=5$. In zero-based
+indices take the three disjoint sets
+\[
+ \{0,2,3,11,14\},\quad\{1,5,7,10,15\},\quad
+ \{4,6,8,9,12,13\}.
+\]
+Substitution verifies their values. Two endpoints miss at least one
+set. A necessary condition for a successful pair is therefore
+$11d-5b\le\eps$.
+
+On the triples the target is seven, except at $e$ where it is eight.
+A successful pair must cross each $T_v$ with $w_v>c_v$, where
+\[
+ c_v=\begin{cases}\eps+7d-2b&v\ne42,\\
+                   \eps-8d+2b&v=42.\end{cases}
+\]
+These are one-sided tests. If no weight exceeds its bound,
+put $L=\sum_v(c_v-w_v)=18\eps+112d-32b-1$.
+For the first family we have the exact identity
+\[
+           310\eps-11=11L+112(\eps-11d).
+\]
+For the second family we obtain
+\begin{equation}\label{dual}
+ \boxed{282\eps-9=9L+16(\eps-11d+5b)+104(\eps-8d+2b).}
+\end{equation}
+The last bracket is $c_{42}\ge w_{42}\ge0$. Thus, below either
+threshold, every entry with a successful pair has a separating
+triple. An entry covering no pairs can use any triple.
+Equation~\eqref{slack} gives eight, attained by the original models.
+
+For an all-pairs entry every weight satisfies its bound. At the
+threshold all the nonnegative slacks vanish. Thus $w_v=c_v$ for
+every $v$, and $d=1/310$ for $\mathcal D$, or $d=b=1/188$
+for $\mathcal E$. These give the displayed coefficients.
+In the first case the errors off the triples and their complements
+are $-h/310$, and the other errors have absolute value $11/310$.
+In the second case the full error is
+\begin{equation}\label{star}
+ 188(s_*(S)-h(S))=
+ \begin{cases}
+ 6 & S=T_v\text{ or }T_v\comp,\quad v\in R^+,\\
+ z(S)-h(S)&\text{otherwise}.
+ \end{cases}
+\end{equation}
+Now use~\eqref{cen}. The second profile is already a convex
+combination, since $17\cdot11+1=188$.
+\end{proof}
+
+\subsection{An exact test for further improvement}
+The exact one-entry radius in $\mathcal K$ remains open here.
+Its radius is between $1/44$ and $3/94$. The lower estimate $1/52$
+for retaining eight entries answers a different question. A list of
+intermediate length could become optimal before one entry suffices.
+
+Let $\mathcal F=\{S:h(S)-z(S)=6\}$ and let
+$L(y)=\sum_{v\in R^+}y(T_v)$. We give a necessary and sufficient
+test for the upper endpoint to be optimal. It uses only finite
+combinations, with no distance minimization or limiting competitors.
+
+\begin{theorem}\label{criterion}
+The least error for one profile in $\mathcal K$ equals $3/94$ if
+and only if the following implication holds for every finite
+nonnegative combination $y$ of pure Pauli profiles and every
+$\alpha,\beta\in\mathbb R$:
+\begin{equation}\label{minor}
+ \left[\ \alpha+\beta z(S)\le y(S)\quad(S\in\mathcal F)\ \right]
+ \quad\Longrightarrow\quad
+ \boxed{43\alpha+102\beta\le3L(y).}
+\end{equation}
+\end{theorem}
+\begin{proof}
+If a closed-cone profile has error strictly below $3/94$, a finite
+combination $y$ has the same strict property by openness of finitely
+many strict tests. On $\mathcal F$ it satisfies
+$y(S)>561/94+z(S)$. On the seventeen positive triples it satisfies
+$y(T_v)<7+3/94$. Summing contradicts~\eqref{minor} with
+$\alpha=561/94$, $\beta=1$.
+
+Conversely suppose~\eqref{minor} fails. Decrease $\alpha$ slightly
+so every premise is strict and the conclusion still fails. Put
+$d=\alpha/6$ and $b=d-\beta$. The violation is exactly
+$L(y)+34b<120d$. Hence one can choose real $u_v$, $v\in R^+$, with
+\[
+   \sum_{v\in R^+}u_v=d,\qquad
+   u_v>y(T_v)+2b-7d .
+\]
+For instance divide the surplus above these lower bounds equally.
+Consider the direction $v_0=y+bz-\sum_{v\in R^+}u_vs_v$.
+On each positive triple and its complement,~\eqref{def} gives
+$v_0<0$. On $\mathcal F$ none of those triples is present, so
+$v_0=y+bz-dh=y-\alpha-\beta z>0$ there. By~\eqref{star} these
+are exactly the upper and lower contacts. Since every other test
+has strict slack, $s_*+t v_0$ has error strictly below $3/94$ for
+all sufficiently small $t>0$. It belongs to the finite cone. Every
+coefficient being adjusted in $s_*$ is positive, and $t y$ is added
+with nonnegative weight.
+\end{proof}
+
+In particular, verification on the original codes alone cannot
+settle the remaining question. A counterexample to~\eqref{minor}
+would give a constructive direction for a better approximation.
+No validity of the implication for arbitrary $y$ is asserted.
+
+\section{Verification, dependencies and scope}
+The archive uses Lean 4.34.1 and Mathlib. The final module
+\texttt{Ordinary} imports the entire argument.
+\texttt{ordinary\_minimum} uses commuting unit phases and real
+logarithms of the target matrix ranks. The statements \texttt{pauli\_rank},
+\texttt{groupLine\_iff} and \texttt{pauli\_index} include the fixed
+line, the partial trace calculation and the divisibility argument.
+The proofs use arbitrary finite abelian groups, complex amplitudes
+and all tuple coordinates. \texttt{rank\_minimum\_52} treats the
+indicator matrices over arbitrary fields. The binary comparisons
+are actual code profiles, including the central one.
+\texttt{eight\_and\_one} gives the two list sizes at $3/94$.
+\texttt{cone\_eight} uses the topological closure of finite nonnegative
+combinations. \texttt{radius\_iff} proves Theorem~\ref{criterion}.
+
+The statement map records the full names and exact domains.
+The formal tests use accessible cuts and all their nonnegative
+weighted sums. The conditional Gaussian application uses external
+evaluation theorems and elementary integration outside Lean.
+The claims about the original papers, priority and literature are
+also outside the formalization. A separate enumeration checks every
+cut of each explicit comparison using the original word equations.
+
+\paragraph{Provenance.}
+Ali Reza Motavalli initiated the research programme and specified the
+research, novelty and verification criteria. OpenAI Codex agents
+identified the question, developed the arguments and extensions,
+wrote and checked the Lean proofs and enumeration, reviewed related
+work and drafted the manuscript. The automated checks do not establish
+priority or constitute independent human review. The source preprints
+are used with their stated hypotheses.
+
+\begin{thebibliography}{99}
+\bibitem{Diao}
+Z. Diao, \emph{Gaussian Cuts for Finite Group Codes and a Sixteen-Party
+Separation}, \href{https://hexagonmath.org/2612.01834v1}{Hexagon
+2612.01834v1}, 14 December 2026.
+\bibitem{DS}
+Z. Diao, \href{https://github.com/diaozb/tcs-theory-forge/blob/d6b81c6c38f45d92d6b4d6e61da9421fc66f6bf8/gaussian-cuts/proof.md}{\emph{Supplementary proofs for Gaussian Cuts}} (in Chinese),
+Sections 17--25, source linked from \cite{Diao}, 2026.
+\bibitem{DSt}
+Z. Diao, \emph{The Tensor Spectrum of Stabilizer States and the Failure
+of Cancellation}, \href{https://hexagonmath.org/2612.01744v1}{Hexagon 2612.01744v1}, 2026.
+\bibitem{GW}
+D. Gross and M. Walter, Stabilizer information inequalities from phase
+space distributions, \href{https://arxiv.org/abs/1302.6990}{arXiv:1302.6990}, 2013.
+\bibitem{Katona}
+G. O. H. Katona, On separating systems of a finite set,
+\emph{J. Combin. Theory} \textbf{1} (1966), 174--194,
+\href{https://doi.org/10.1016/S0021-9800(66)80024-8}{doi:10.1016/S0021-9800(66)80024-8}.
+\bibitem{Khazaei}
+S. Khazaei, \emph{Separating Abelian and Homomorphic Entropy Cones},
+\href{https://arxiv.org/abs/2608.09543}{arXiv:2608.09543}, 2026.
+\bibitem{Eucl}
+OpenAI (with community contributions),
+\href{https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026}{\emph{Euclidean geometry in the asymptotic spectrum of tensors}},
+November 24 release directory, text dated 10 December 2026.
+\bibitem{ATG}
+OpenAI, \href{https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Arithmetic-tensor-geometry-December-11-2026}{\emph{Arithmetic tensor geometry}},
+11 December 2026 edition, Appendix A.
+\bibitem{LMRW}
+N. Linden, F. Matúš, M. B. Ruskai and A. Winter, The quantum entropy
+cone of stabiliser states, \href{https://arxiv.org/abs/1302.5453}{arXiv:1302.5453}, 2013.
+\bibitem{PS}
+P. P. Pálfy and Cs. Szabó, An identity for subgroup lattices of Abelian groups,
+\emph{Algebra Universalis} \textbf{33} (1995), 191--195,
+\href{https://doi.org/10.1007/BF01190930}{doi:10.1007/BF01190930}.
+\bibitem{SC}
+X. Song and R. Cao, Arithmetic of qudit dimensions governs erasure
+correction on the Fano plane and stabilizer-state entanglement,
+\href{https://arxiv.org/abs/2610.18905}{arXiv:2610.18905}, 2026.
+\bibitem{Su}
+J. Su, \emph{Beyond Bipartite Cuts: The Geometry of Multipartite
+Entanglement Costs}, \href{https://hexagonmath.org/2612.05474v1}{Hexagon
+2612.05474v1}, 21 December 2026.
+\bibitem{Wiener}
+G. Wiener, É. Hosszu and J. Tapolcai,
+On separating systems with bounded set size,
+\emph{Discrete Appl. Math.} \textbf{276} (2020), 172--176,
+\href{https://doi.org/10.1016/j.dam.2019.10.033}{doi:10.1016/j.dam.2019.10.033}.
+\end{thebibliography}
+\end{document}
