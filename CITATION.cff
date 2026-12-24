@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If using this unrefereed preprint, cite it as follows."
+title: "Eight stabilizer profiles for all strict coarsenings of a sixteen-party tensor"
+authors:
+  - given-names: "Ali Reza"
+    family-names: Motavalli
+    orcid: "https://orcid.org/0009-0002-7640-125X"
+date-released: 2026-12-24
+url: "https://github.com/alirezmota-zo/eight-stabilizer-profiles/blob/main/EightProfiles.pdf"
+repository-code: "https://github.com/alirezmota-zo/eight-stabilizer-profiles"
+keywords:
+  - stabilizer entropy cones
+  - tensor conversion
+  - linear rank
+  - CSS codes
+preferred-citation:
+  type: unpublished
+  title: "Eight stabilizer profiles for all strict coarsenings of a sixteen-party tensor"
+  authors:
+    - given-names: "Ali Reza"
+      family-names: Motavalli
+      orcid: "https://orcid.org/0009-0002-7640-125X"
+  year: 2026
+  url: "https://github.com/alirezmota-zo/eight-stabilizer-profiles/blob/main/EightProfiles.pdf"

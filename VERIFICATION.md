@@ -1,0 +1,7 @@
+# Verification boundary
+
+The exact revised manuscript was reviewed iteratively by Gemini Neon High, with the final review finding no further substantive changes. AI review is not peer review or proof of novelty.
+
+The pinned existing Lean 4.34.1 / Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612 source-only clean closure rebuilt 49 original and ten additive modules in strict mode, with eleven native leaf replays (Ordinary and all ten additive modules). Printed principal declarations use propext, Classical.choice and Quot.sound only; no sorryAx or Lean.ofReduceBool appears in the receipts. The archive includes exact source hashes, replay reports, and portable instructions.
+
+The new modules check actual elementary-to-full submodularity, the concrete outer witness's uniform error and balanced value, exact dual weights and weighted target moment, actual finite-field Vandermonde projection/Hull realization, continuity and the least radius theorem conditional on inequalities for every generator and inclusion of the original library. The independent exact integer scripts certify all 1,966,080 elementary inequalities and all indexed enlarged-family inequalities; all 288 original fifteen-site complementary row spans have rank eleven. These exact finite enumerations are not wholly checked by Lean. The unrestricted stabilizer-cone radius, historical novelty and external analytic hypotheses remain outside the formalization. See Section 7 and the source archive for full signatures and assumptions.

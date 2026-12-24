@@ -33,7 +33,7 @@ pdfauthor={Ali Reza Motavalli},pdfkeywords={tensor, stabilizers, cut ranks, sepa
 \newcommand{\bd}{\partial}
 \title{Eight stabilizer profiles for all strict coarsenings\\of a sixteen-party tensor}
 \author{Ali Reza Motavalli\thanks{Independent researcher.}}
-\date{23 December 2026\\[3pt]\small Version 1.0.0\quad $\cdot$\quad Unrefereed preprint}
+\date{}
 \begin{document}
 \maketitle
 \vspace{-4mm}
@@ -49,10 +49,14 @@ For individual states a subgroup index strengthens the range to
 $\eps<\log_2(33/32)$. The distinction matters. At $3/94$ bit
 individual states still require eight entries while one normalized
 profile suffices. We construct this profile from seventeen of Diao's
-codes and the five central bits. It uniquely optimizes the enlarged
-finite cone. We reduce global optimality to a homogeneous inequality
-on a specified set of cuts. The main finite theorems are formalized
-in Lean.
+codes and the five central bits. It uniquely optimizes the original
+central-enlarged finite library. We reduce global optimality to a homogeneous inequality
+on a specified set of cuts. The revised finite-library certificate
+proves the same exact radius after enlarging the library by global
+hyperplane restrictions, local quotient coarsenings, and all specified
+MDS supports. An explicit symmetric submodular profile shows that the
+known outer relaxation is insufficient. The unrestricted cone radius
+remains open. Verification scope is stated precisely.
 \end{abstract}
 
 \noindent\textbf{Keywords}\enspace stabilizer states, tensor flattenings, submodularity,
@@ -193,7 +197,7 @@ for each party. Use the normal subgroups
  \rho_j(v)=\one_{\{j=x_1,\ v\in\{42,58\}\}} .
 \]
 Here and below a dot is the binary dot product. The restriction of
-$\lambda_j\cdot\beta$ to the row basis vanishes except for the two
+the binary bilinear form $(u,v)\mapsto\lambda_j\cdot\beta(u,v)$ to the row basis vanishes except for the two
 ordered pairs of the first and third vectors at $x_1$. There $\rho_j$
 is the product of those two basis coordinates. This verifies closure.
 For normality the form
@@ -840,7 +844,98 @@ settle the remaining question. A counterexample to~\eqref{minor}
 would give a constructive direction for a better approximation.
 No validity of the implication for arbitrary $y$ is asserted.
 
-\section{Verification, dependencies and scope}
+
+\subsection{Why the elementary outer relaxation is insufficient}
+The following certificate distinguishes the unresolved stabilizer-cone question from ordinary symmetric submodularity plus the known balanced inequality. Number cuts by their zero-based binary masks $u(S)=\sum_{j\in S}2^j$ and use the canonical representative $c(S)=\min(u(S),65535-u(S))$.
+Put $N_0=188s_*$, so $N_0(S)=188h(S)+e(S)$ for the integer error $e$ in \eqref{star}. Let $x(S)$ be the following symmetric integer function: $x=0$ on trivial cuts, $x=-1$ on the seventeen positive triples and their complements, and otherwise $x=1$ except on the lists below, which specify $x=-3$ and $x=3$, respectively, by canonical mask.
+\begin{center}\small
+\begin{minipage}{.97\linewidth}
+$-3:$ 8,\ 17,\ 18,\ 20,\ 33,\ 34,\ 36,\ 65,\ 66,\ 68,\ 128,\ 256,\ 272,\ 512,\ 1024,\ 2048,\ 4096,\ 8192,\ 16384,\ 32767.
+
+\smallskip
+$3:$ 1,\ 2,\ 4,\ 16,\ 24,\ 32,\ 40,\ 64,\ 72,\ 129,\ 130,\ 132,\ 257,\ 258,\ 260,\ 288,\ 320,\ 513,\ 514,\ 528,\ 544,\ 1028,\ 1032,\ 1088,\ 1152,\ 1536,\ 2049,\ 2052,\ 2064,\ 2112,\ 4098,\ 4104,\ 4128,\ 4224,\ 6144,\ 8194,\ 8196,\ 8224,\ 8256,\ 16383,\ 16399,\ 16624,\ 16896,\ 17408,\ 18432,\ 20480,\ 24575,\ 24576,\ 32639,\ 32751,\ 32759,\ 32766.
+\end{minipage}
+\end{center}
+\begin{proposition}\label{prop:Hgap}
+The explicit profile $s_H=(4N_0+x)/752$ belongs to $\HH$ and has uniform error $23/752<3/94$. Its balanced value is $\defect(s_H)=8/752$.
+\end{proposition}
+\begin{proof}
+The supplied solver-independent integer certificate checks all $65536$ coordinates of $4N_0+x$ using the original word equations; its largest numerator error relative to $752h$ is $23$, its balanced numerator is $8$, and it is symmetric and normalized. It checks all $1966080=\binom{16}{2}2^{14}$ elementary submodular inequalities, indexed by unordered pairs
+\[
+ s_H(S)+s_H(S\cup\{i,j\})\le s_H(S\cup\{i\})+s_H(S\cup\{j\})
+ \quad(i,j\notin S,\ i<j).
+\]
+These suffice for submodularity: adding the elements of $B\setminus A$ one by one proves decreasing single-element marginals from $A\subseteq B$; telescoping those marginal inequalities over $S\setminus T$ yields the lattice inequality for arbitrary $S,T$. The Lean modules named in Section~\ref{sec:verification} prove this general implication, the actual uniform error bound, symmetry and the balanced value. The elementary finite certificate itself is separately replayed in exact integer arithmetic.
+\end{proof}
+The $1/44$ balanced lower bound on the one-entry radius also holds for $\HH$; its exact radius is not determined here. Proposition~\ref{prop:Hgap} does not show $s_H\in\mathcal K$. It instead establishes that the existing outer relaxation is too large to certify optimality of $3/94$ in $\mathcal K$.
+
+\subsection{Robustness under additional CSS constructions}
+For each original code $s_v$, let $R_j\subseteq\F_2^{11}$ be the annihilator of its local kernel, using the six outer and five central coordinates. These are generated by $U_j^\perp\oplus0$ and the vector $(\ell_{vj},\lambda_j)$. Write $R_S=\sum_{j\in S}R_j$; the total span is eleven-dimensional. The profile is
+\[
+             s_v(S)=\dim R_S+\dim R_{S\comp}-11.
+\]
+We enlarge the library in three concrete ways.
+\begin{enumerate}
+\item For every nonzero functional $f\in\F_2^{11}$ restrict the underlying word to $f^\perp$. The cut profile becomes
+\[
+ \dim R_S+\dim R_{S\comp}-12+
+             \one_{f\notin R_S}+\one_{f\notin R_{S\comp}}.
+\]
+Indeed the projected ranks on the ten-dimensional word space are $\dim(R_S+\langle f\rangle)-1$ and its complement analogue. The map to the entire code remains injective. This gives $18(2^{11}-1)$ indexed constructions.
+\item Choose one site $j$ and replace $R_j$ by the kernel of any nonzero binary functional on $R_j$. This is a quotient of its local symbol alphabet by a one-dimensional subspace. In an independent basis $(b_i)$ of $R_j$, choose $p$ with mask bit $q_p=1$; a basis of the replacement is $b_i+q_i b_p$, $i\ne p$. There are $400$ choices per original code. The original row spaces satisfy $\dim R_{J\setminus\{j\}}=11$ for every site $j$ and every original code, as checked directly by binary elimination on the explicit rows, so any such one-site replacement retains full total rank a priori. These are genuine linear-code profiles, not arbitrary matrix perturbations.
+\item For any support $A\subseteq J$, $m=\abs A$, and $1\le k\le\lfloor m/2\rfloor$, add
+\[
+        m_{A,k}(S)=\min(k,\abs{A\cap S},\abs{A\setminus S}).
+\]
+These are normalized CSS profiles. Take the prime field $\F_{17}$ and evaluate polynomials of degree less than $k$ at $m\le16$ distinct points, with a one-element local alphabet off $A$. This is the classical Reed--Solomon construction \cite{RS}. Any $t$ evaluations have rank $\min(k,t)$, since the square Vandermonde minors at distinct points are nonzero. The cut log rank divided by $\log_2 17$ is $\min(k,t)+\min(k,m-t)-k$, the displayed value. Such a positive rescaling is permitted in the cone. The case $k=1$ includes all original-site hyperedge split indicators with support size at least two. General hypergraph min-cuts allowing auxiliary vertices are not asserted to lie in this specific library; compare \cite{WW2}.
+\end{enumerate}
+Including the original eighteen codes and $z$, let $\mathcal K_{\rm ext}$ be the closed cone generated by these profiles. All generators are genuine CSS profiles or positive scalar multiples thereof, so $\mathcal E\subseteq\mathcal K_{\rm ext}\subseteq\mathcal K$. The indexed enumeration contains repeated profiles; its size is not an intrinsic measure of cone complexity or a number of distinct extreme rays.
+\begin{theorem}\label{thm:enlarged}
+The exact one-entry uniform radius in $\mathcal K_{\rm ext}$ is $3/94$.
+\end{theorem}
+\begin{proof}
+The original $s_*$ gives the upper bound. For the lower bound, use the integer weights $M(S)$ in Table~\ref{tab:extdual}, with denominator $D=21455$. They are nonnegative and supported on $\mathcal F$ from Theorem~\ref{criterion}. Their two moments are
+\[
+ \sum_S M(S)=43D,\qquad\sum_S M(S)z(S)=102D.
+\]
+The following inequality holds for every generator $y$ specified above:
+\begin{equation}\label{eq:extdual}
+                \sum_S M(S)y(S)\le3D L(y).
+\end{equation}
+The exact certificate uses Gaussian elimination over $\F_2$ on the row spaces, with each cut rank computed from the two complementary projections. The independent replay enumerates every nonzero $f$ for each original code and every nonzero functional on each single-site row space, using the explicit formulas above; it also verifies total rank eleven for each coarsened code. The last family needs only the integer minimum expression; all supports and all indicated $k$ are enumerated. This checks $36846$ restrictions, $7200$ coarsenings and $245760$ MDS support/dimension pairs, as well as the original eighteen and $z$. The maximum scaled residual of \eqref{eq:extdual} is exactly zero in each family. Neither the certificate nor its verification calls a numerical linear optimizer. The weights were found by column generation and reconstructed rationally; the search is not part of the validity argument.
+
+Inequality~\eqref{eq:extdual} extends to finite nonnegative combinations by linearity and to their closure by continuity. At uniform error $\eps$, its left side is at least $360D-43D\eps$ since $h-z=6$ on its support. Its right side is at most $3D\cdot17(7+\eps)=357D+51D\eps$. Hence $3\le94\eps$, as required.
+\end{proof}
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{r r@{\qquad}r r@{\qquad}r r@{\qquad}r r}
+\hline
+mask & weight & mask & weight & mask & weight & mask & weight\\
+\hline
+8486 & 13144 & 800 & 22448 & 48 & 75926 & 16448 & 31073 \\
+8546 & 9292 & 1056 & 22628 & 3378 & 7112 & 96 & 10557 \\
+21719 & 5376 & 4384 & 1761 & 5 & 2472 & 3426 & 3282 \\
+768 & 9090 & 264 & 36679 & 16388 & 17696 & 18496 & 2786 \\
+5291 & 10067 & 16392 & 15015 & 4100 & 4024 & 80 & 90043 \\
+32638 & 64365 & 2560 & 18927 & 12 & 27686 & 69 & 5406 \\
+21922 & 581 & 2305 & 11562 & 2308 & 5158 & 3 & 6902 \\
+17043 & 784 & 3072 & 35544 & 8704 & 7280 & 515 & 1972 \\
+15871 & 2472 & 18944 & 5574 & 9216 & 30640 & 770 & 13235 \\
+4608 & 15860 & 7168 & 4320 & 25088 & 5104 & 10 & 27686 \\
+4352 & 2991 & 6176 & 3282 & 12288 & 51961 & 18758 & 890 \\
+5632 & 8086 & 5620 & 906 & 8480 & 5756 & 6 & 87818 \\
+20992 & 16701 & 6383 & 9125 & 26912 & 1109 & 98 & 10657 \\
+21633 & 7081 & 5554 & 5386 & 9265 & 1972 &  &  \\
+22560 & 18960 & 5265 & 3118 & 1600 & 5237 &  &  \\
+\hline
+\end{tabular}
+\caption{Exact integer dual weights in \eqref{eq:extdual}, canonical cut masks (all omitted weights are zero).}
+\label{tab:extdual}
+\end{table}
+
+The full $\mathcal K$ radius remains open, and Theorem~\ref{criterion} is still its test. This certificate expands the finite library in explicit algebraic directions; it is not an inequality proved for all stabilizers or arbitrary local alphabet dimensions. Relative to the preceding 15-cut certificate for the binary modifications alone, which failed on some GHZ supports, the 58-cut certificate also controls the entire specified MDS family. The earlier results of Diao and the classical stabilizer entropy-cone and linear rank results \cite{GW,LMRW} remain the starting point. The recent work of Song and Cao \cite{SC} establishes characteristic-dependent distinctions between stabilizer cones and a strict five-party separation from the quantum linear rank cone. The present constructions do not settle those general cone questions; the specific finite-library certificate and the outer-relaxation obstruction are the new statements. A targeted related-work search found no identical certificate, without establishing priority.
+
+\section{Verification, dependencies and scope}\label{sec:verification}
 The archive uses Lean 4.34.1 and Mathlib. The final module
 \texttt{Ordinary} imports the entire argument.
 \texttt{ordinary\_minimum} uses commuting unit phases and real
@@ -863,14 +958,13 @@ The claims about the original papers, priority and literature are
 also outside the formalization. A separate enumeration checks every
 cut of each explicit comparison using the original word equations.
 
+
+The additive Lean checks comprise \texttt{ElementarySubmod} (arbitrary finite elementary-to-full submodularity), \texttt{RelaxedWitnessSmall} (actual rational profile, symmetry, balanced value and admissibility conditional on the elementary certificate), and \texttt{RelaxedUniform} (actual uniform error bound). The modules \texttt{EnlargedDual} and \texttt{GHZEnlargedDual} encode the sparse dual coefficients, lower-radius implication and finite cone lifting; specifically, \texttt{ghz\_weight\_sum} checks $\sum_S M(S)=43D$ and \texttt{ghz\_target\_sum} checks the actual target moment $\sum_S M(S)h(S)=360D$. The modules \texttt{MDSRank}, \texttt{MDSActual} and \texttt{MDSCode} prove the rectangular Vandermonde rank, actual supported projection dimensions over $\F_{17}$, and realization of the normalized MDS cut profile in the original physical CSS hull. The modules \texttt{DualClosure} and \texttt{LibraryRadius} prove the continuous dual extension to the closed generator cone and the actual least one-entry radius $3/94$ conditional on the per-generator dual inequalities and inclusion of the original library. These finite inequalities, the support checks for the integer dual and the elementary submodularity checks are independently enumerated in exact integer arithmetic; they are not claimed to be wholly kernel verified. The universal arbitrary-stabilizer inequality is not proved.
+
+A fresh strict replay rebuilt all 59 source modules (49 original and ten additive) against the pinned Lean 4.34.1 and Mathlib, with eleven native kernel replays comprising \texttt{Ordinary} and all ten additive modules. The printed principal declarations use only propositional extensionality, classical choice and the quotient axiom; no admitted proof or \texttt{Lean.ofReduceBool} axiom appears in the replay reports. The archive supplies exact source and replay receipts, as well as a portable replay recipe.
+
 \paragraph{Provenance.}
-Ali Reza Motavalli initiated the research programme and specified the
-research, novelty and verification criteria. OpenAI Codex agents
-identified the question, developed the arguments and extensions,
-wrote and checked the Lean proofs and enumeration, reviewed related
-work and drafted the manuscript. The automated checks do not establish
-priority or constitute independent human review. The source preprints
-are used with their stated hypotheses.
+Ali Reza Motavalli contributed to problem selection, critical interrogation of intermediate arguments, and direction of solution strategies. OpenAI ChatGPT assisted with mathematical development, formalization, computation and drafting; Google Gemini assisted with mathematical critique and refinement. This revision is dated 24 December 2026 and is an unrefereed preprint. The automated checks do not establish historical priority or constitute independent human review. The source preprints are used with their stated hypotheses.
 
 \begin{thebibliography}{99}
 \bibitem{Diao}
@@ -910,7 +1004,14 @@ P. P. Pálfy and Cs. Szabó, An identity for subgroup lattices of Abelian groups
 \bibitem{SC}
 X. Song and R. Cao, Arithmetic of qudit dimensions governs erasure
 correction on the Fano plane and stabilizer-state entanglement,
-\href{https://arxiv.org/abs/2610.18905}{arXiv:2610.18905}, 2026.
+\href{https://arxiv.org/abs/2610.18905}{arXiv:2610.18905v2}, 2026.
+\bibitem{RS}
+I. S. Reed and G. Solomon, Polynomial codes over certain finite fields,
+\emph{J. Soc. Indust. Appl. Math.} \textbf{8} (1960), 300--304,
+\href{https://doi.org/10.1137/0108018}{doi:10.1137/0108018}.
+\bibitem{WW2}
+M. Walter and F. Witteveen, Hypergraph min-cuts from quantum entropies,
+\emph{J. Math. Phys.} (2021), \href{https://arxiv.org/abs/2002.12397}{arXiv:2002.12397}.
 \bibitem{Su}
 J. Su, \emph{Beyond Bipartite Cuts: The Geometry of Multipartite
 Entanglement Costs}, \href{https://hexagonmath.org/2612.05474v1}{Hexagon
