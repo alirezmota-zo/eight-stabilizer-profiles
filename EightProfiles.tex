@@ -32,11 +32,11 @@ pdfauthor={Ali Reza Motavalli},pdfkeywords={tensor, stabilizers, cut ranks, sepa
 \newcommand{\wgt}{\operatorname{wt}}
 \newcommand{\bd}{\partial}
 \title{Eight stabilizer profiles for all strict coarsenings\\of a sixteen-party tensor}
-\author{Ali Reza Motavalli\thanks{Independent researcher.}}
-\date{}
+\author{Ali Reza Motavalli\\[3pt]{\small Independent researcher}}
+\date{\small\textit{For Zohre}\\[4pt]{\footnotesize Revised 26 December 2026}}
 \begin{document}
 \maketitle
-\vspace{-4mm}
+\vspace{-0.6em}
 \begin{abstract}
 Diao's sixteen-party tensor has no pure Pauli stabilizer model for its
 cut ranks. Yet eight stabilizer models suffice if one may select a
@@ -933,7 +933,7 @@ mask & weight & mask & weight & mask & weight & mask & weight\\
 \label{tab:extdual}
 \end{table}
 
-The full $\mathcal K$ radius remains open, and Theorem~\ref{criterion} is still its test. This certificate expands the finite library in explicit algebraic directions; it is not an inequality proved for all stabilizers or arbitrary local alphabet dimensions. Relative to the preceding 15-cut certificate for the binary modifications alone, which failed on some GHZ supports, the 58-cut certificate also controls the entire specified MDS family. The earlier results of Diao and the classical stabilizer entropy-cone and linear rank results \cite{GW,LMRW} remain the starting point. The recent work of Song and Cao \cite{SC} establishes characteristic-dependent distinctions between stabilizer cones and a strict five-party separation from the quantum linear rank cone. The present constructions do not settle those general cone questions; the specific finite-library certificate and the outer-relaxation obstruction are the new statements. A targeted related-work search found no identical certificate, without establishing priority.
+The full $\mathcal K$ radius remains open, and Theorem~\ref{criterion} is still its test. This certificate expands the finite library in explicit algebraic directions; it is not an inequality proved for all stabilizers or arbitrary local alphabet dimensions. Relative to the preceding 15-cut certificate for the binary modifications alone, which failed on some GHZ supports, the 58-cut certificate also controls the entire specified MDS family. The earlier results of Diao and the classical stabilizer entropy-cone and linear rank results \cite{GW,LMRW} remain the starting point. The recent work of Song and Cao \cite{SC} establishes characteristic-dependent distinctions between stabilizer cones and a strict five-party separation from the quantum linear rank cone. The present constructions do not settle those general cone questions. The certificate concerns the stated finite library and the outer relaxation.
 
 \section{Verification, dependencies and scope}\label{sec:verification}
 The archive uses Lean 4.34.1 and Mathlib. The final module
@@ -954,8 +954,7 @@ The statement map records the full names and exact domains.
 The formal tests use accessible cuts and all their nonnegative
 weighted sums. The conditional Gaussian application uses external
 evaluation theorems and elementary integration outside Lean.
-The claims about the original papers, priority and literature are
-also outside the formalization. A separate enumeration checks every
+Comparisons with other papers are outside the formalization. A separate enumeration checks every
 cut of each explicit comparison using the original word equations.
 
 
@@ -964,7 +963,9 @@ The additive Lean checks comprise \texttt{ElementarySubmod} (arbitrary finite el
 A fresh strict replay rebuilt all 59 source modules (49 original and ten additive) against the pinned Lean 4.34.1 and Mathlib, with eleven native kernel replays comprising \texttt{Ordinary} and all ten additive modules. The printed principal declarations use only propositional extensionality, classical choice and the quotient axiom; no admitted proof or \texttt{Lean.ofReduceBool} axiom appears in the replay reports. The archive supplies exact source and replay receipts, as well as a portable replay recipe.
 
 \paragraph{Provenance.}
-Ali Reza Motavalli contributed to problem selection, critical interrogation of intermediate arguments, and direction of solution strategies. OpenAI ChatGPT assisted with mathematical development, formalization, computation and drafting; Google Gemini assisted with mathematical critique and refinement. This revision is dated 24 December 2026 and is an unrefereed preprint. The automated checks do not establish historical priority or constitute independent human review. The source preprints are used with their stated hypotheses.
+The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies.
+
+\noindent\emph{AI assistance.} OpenAI Codex assisted with the citation review, editing and typesetting of this revision. OpenAI ChatGPT assisted with mathematical development, formalization, computation and drafting. Google Gemini assisted with mathematical critique and refinement. This unrefereed preprint was revised on 26 December 2026. The automated checks do not constitute independent human review. The source preprints are used with their stated hypotheses.
 
 \begin{thebibliography}{99}
 \bibitem{Diao}
